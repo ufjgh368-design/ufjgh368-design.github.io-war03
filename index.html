@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>乙未戰役 一八九五 ─ 臺灣保衛戰全紀錄</title>
+<style>
+:root{
+  --gold:#d8bc7f; --gold-hi:#f2e2b0; --gold-dim:#9a8459;
+  --ink:#08151c; --panel:rgba(10,18,24,.86);
+  --jp:#e05244; --tw:#5b8ff0;
+  --serif:"Songti TC","Noto Serif TC","PMingLiU",serif;
+  --sans:"PingFang TC","Microsoft JhengHei","Noto Sans TC",-apple-system,sans-serif;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html,body{width:100%;height:100%;overflow:hidden;background:#071820;font-family:var(--sans);color:var(--gold-hi)}
+#c3d{position:fixed;inset:0;display:block}
+.gfx{pointer-events:none}
+
+/* ── 頂部轉播列 ── */
+#topbar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:stretch;
+  background:linear-gradient(180deg,rgba(6,12,17,.94),rgba(6,12,17,.55) 78%,transparent);
+  padding:10px 16px 22px;gap:14px}
+#liveBox{display:flex;align-items:center;gap:8px;border:1px solid var(--gold-dim);
+  padding:6px 12px;background:rgba(120,30,26,.28);align-self:center}
+#liveDot{width:9px;height:9px;border-radius:50%;background:#ff5344;box-shadow:0 0 8px #ff5344;animation:blink 1.2s infinite}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+#liveBox b{font-size:12px;letter-spacing:.24em;color:#ffd9c9}
+#titleBox{flex:1;text-align:center;align-self:center}
+#titleBox h1{font-family:var(--serif);font-size:clamp(20px,3.2vw,34px);letter-spacing:.32em;color:var(--gold-hi);
+  text-shadow:0 0 18px rgba(216,188,127,.35);font-weight:700}
+#titleBox .sub{font-size:clamp(10px,1.2vw,13px);letter-spacing:.5em;color:var(--gold);opacity:.85;margin-top:2px}
+#dateBox{align-self:center;border:1px solid var(--gold-dim);background:rgba(10,18,24,.7);
+  padding:6px 14px;text-align:center;min-width:132px}
+#dateBox .dl{font-size:10px;letter-spacing:.3em;color:var(--gold-dim)}
+#dateBox .dv{font-family:var(--serif);font-size:16px;color:var(--gold-hi);letter-spacing:.08em;margin-top:2px}
+
+/* ── 圖例 / 羅盤 ── */
+#legend{position:fixed;top:86px;left:16px;z-index:15;display:flex;flex-direction:column;gap:6px}
+.lg{display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid rgba(216,188,127,.35);
+  padding:5px 10px;font-size:12px;letter-spacing:.12em}
+.sw{width:14px;height:10px;border:1px solid rgba(255,255,255,.4)}
+#compass{position:fixed;top:86px;right:352px;z-index:15;width:58px;height:58px;border:1px solid rgba(216,188,127,.4);
+  border-radius:50%;background:var(--panel);display:flex;align-items:center;justify-content:center}
+#needle{font-family:var(--serif);color:var(--gold-hi);font-size:13px;letter-spacing:0;transition:transform .1s linear}
+#needle::before{content:"▲";color:#ff6a55;display:block;text-align:center;font-size:11px;line-height:.9}
+
+/* ── 右側戰情面板 ── */
+#panel{position:fixed;top:86px;right:16px;bottom:150px;width:322px;z-index:15;overflow-y:auto;
+  background:var(--panel);border:1px solid rgba(216,188,127,.45);padding:14px 16px;
+  scrollbar-width:thin;scrollbar-color:var(--gold-dim) transparent}
+#panel::-webkit-scrollbar{width:5px}#panel::-webkit-scrollbar-thumb{background:var(--gold-dim)}
+#panel .ph{display:flex;justify-content:space-between;align-items:baseline;border-bottom:1px solid rgba(216,188,127,.35);padding-bottom:8px}
+#panel .stg{font-size:11px;letter-spacing:.28em;color:var(--gold-dim)}
+#panel .pd{font-size:11px;color:var(--gold);letter-spacing:.1em}
+#panel h2{font-family:var(--serif);font-size:22px;letter-spacing:.14em;color:var(--gold-hi);margin:10px 0 2px}
+#panel .psub{font-size:12px;color:var(--gold);opacity:.85;letter-spacing:.1em;margin-bottom:10px}
+#panel .desc{font-size:13px;line-height:1.85;color:#e9ddc0;text-align:justify;margin-bottom:12px}
+#panel h4{font-size:11px;letter-spacing:.3em;color:var(--gold-dim);margin:12px 0 7px;display:flex;align-items:center;gap:8px}
+#panel h4::after{content:"";flex:1;height:1px;background:rgba(216,188,127,.25)}
+.cmds{display:flex;flex-wrap:wrap;gap:6px}
+.cmd{font-size:11.5px;padding:3px 9px;border:1px solid;letter-spacing:.06em;background:rgba(0,0,0,.25)}
+.cmd.j{border-color:rgba(224,82,68,.7);color:#ffb3a8}
+.cmd.t{border-color:rgba(91,143,240,.7);color:#b9d0ff}
+.pw{margin:4px 0 2px}
+.pwrow{margin-bottom:8px}
+.pwlab{display:flex;justify-content:space-between;font-size:11.5px;margin-bottom:3px;letter-spacing:.05em}
+.pbar{height:9px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+.pfill{height:100%;transition:width 1.2s ease}
+.pfill.j{background:linear-gradient(90deg,#8f2c24,#e05244)}
+.pfill.t{background:linear-gradient(90deg,#27437e,#5b8ff0)}
+.pwnote{font-size:11px;color:var(--gold-dim);line-height:1.6;margin-top:2px}
+.evts{list-style:none}
+.evts li{font-size:12.5px;line-height:1.7;color:#e2d6b8;padding-left:14px;position:relative;margin-bottom:5px}
+.evts li::before{content:"◆";position:absolute;left:0;top:0;font-size:8px;color:var(--gold);line-height:2.4}
+.wx{display:flex;flex-wrap:wrap;gap:6px}
+.wxb{font-size:11px;padding:3px 9px;letter-spacing:.1em;border:1px solid rgba(216,188,127,.45);color:var(--gold);background:rgba(60,48,26,.35)}
+.wxb.bad{border-color:rgba(224,120,68,.6);color:#ffc9a0;background:rgba(90,42,20,.3)}
+
+/* ── 跑馬燈 ── */
+#tickerWrap{position:fixed;left:0;right:0;bottom:96px;z-index:14;background:rgba(6,12,17,.85);
+  border-top:1px solid rgba(216,188,127,.4);border-bottom:1px solid rgba(216,188,127,.25);
+  height:30px;display:flex;align-items:center;overflow:hidden}
+#tickTag{flex:none;background:#7c231c;color:#ffe3d6;font-size:11px;letter-spacing:.25em;
+  padding:0 14px;height:100%;display:flex;align-items:center;border-right:1px solid rgba(216,188,127,.4)}
+#tickerInner{white-space:nowrap;font-size:12.5px;letter-spacing:.1em;color:#ead9ae;padding-left:100%;
+  animation:tick 30s linear infinite}
+@keyframes tick{to{transform:translateX(-100%)}}
+
+/* ── 底部時間軸 ── */
+#timeline{position:fixed;left:0;right:0;bottom:0;z-index:16;background:linear-gradient(0deg,rgba(6,12,17,.96),rgba(6,12,17,.7));
+  border-top:1px solid rgba(216,188,127,.4);padding:8px 14px 10px}
+#tnodes{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none}
+#tnodes::-webkit-scrollbar{display:none}
+.tn{flex:1;min-width:66px;cursor:pointer;text-align:center;padding:5px 2px 6px;border:1px solid transparent;position:relative}
+.tn .td{width:9px;height:9px;margin:0 auto 4px;border-radius:50%;background:#3a4048;border:1px solid var(--gold-dim)}
+.tn .tt{font-size:11px;letter-spacing:.06em;color:#b9ac88;line-height:1.3}
+.tn .tdate{font-size:9.5px;color:#6f6a58;letter-spacing:.04em}
+.tn.done .td{background:var(--gold-dim)}
+.tn.act{border-color:rgba(216,188,127,.55);background:rgba(216,188,127,.08)}
+.tn.act .td{background:var(--gold-hi);box-shadow:0 0 10px var(--gold-hi)}
+.tn.act .tt{color:var(--gold-hi)}
+.tn .prog{position:absolute;left:0;bottom:0;height:2px;background:var(--gold-hi);width:0%}
+#tctrl{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:7px}
+#tctrl button{background:rgba(216,188,127,.1);border:1px solid var(--gold-dim);color:var(--gold-hi);
+  font-family:var(--sans);font-size:13px;padding:4px 16px;cursor:pointer;letter-spacing:.15em}
+#tctrl button:hover{background:rgba(216,188,127,.25)}
+#autoLab{font-size:10.5px;letter-spacing:.2em;color:var(--gold-dim)}
+
+/* ── 提示 / 特效層 ── */
+#hint{position:fixed;left:16px;bottom:150px;z-index:14;font-size:11px;letter-spacing:.1em;color:#8f886f;
+  background:var(--panel);border:1px solid rgba(216,188,127,.25);padding:6px 10px;transition:opacity 1.5s}
+#heatfx{position:fixed;inset:0;z-index:9;pointer-events:none;opacity:0;transition:opacity 2s;
+  background:radial-gradient(ellipse at 50% 78%,rgba(255,140,50,.16),transparent 62%)}
+#vig{position:fixed;inset:0;z-index:8;pointer-events:none;
+  background:radial-gradient(ellipse at center,transparent 55%,rgba(2,7,10,.55) 100%)}
+
+/* ── 開場 / 結尾 ── */
+#intro{position:fixed;inset:0;z-index:40;background:radial-gradient(ellipse at 50% 40%,#12242e,#050e13 75%);
+  display:flex;align-items:center;justify-content:center;transition:opacity 1.4s}
+#introCard{max-width:620px;width:92%;text-align:center;border:1px solid rgba(216,188,127,.5);
+  padding:44px 34px;background:rgba(8,16,22,.6);position:relative}
+#introCard::before,#introCard::after{content:"";position:absolute;width:26px;height:26px;border:1px solid var(--gold)}
+#introCard::before{top:-1px;left:-1px;border-right:none;border-bottom:none}
+#introCard::after{bottom:-1px;right:-1px;border-left:none;border-top:none}
+.ibadge{display:inline-block;font-size:11px;letter-spacing:.5em;color:#ffd9c9;border:1px solid rgba(224,82,68,.6);
+  padding:5px 16px 5px 20px;background:rgba(120,30,26,.25);margin-bottom:22px}
+#intro h1{font-family:var(--serif);font-size:clamp(38px,7vw,62px);letter-spacing:.24em;color:var(--gold-hi);
+  text-shadow:0 0 30px rgba(216,188,127,.4)}
+#intro .yr{font-family:var(--serif);font-size:clamp(16px,2.6vw,22px);letter-spacing:.9em;color:var(--gold);margin:8px 0 18px;padding-left:.9em}
+#intro .il{font-size:13px;line-height:2;color:#d9cca6;letter-spacing:.12em;margin-bottom:24px}
+#intro .note{font-size:11px;color:#8b8266;letter-spacing:.08em;line-height:1.8;margin-bottom:26px}
+#startBtn{font-family:var(--sans);font-size:15px;letter-spacing:.35em;padding:12px 38px 12px 46px;cursor:pointer;
+  color:var(--ink);background:linear-gradient(90deg,#c9ac74,#f2e2b0);border:none;font-weight:700}
+#startBtn:hover{filter:brightness(1.1)}
+#ending{position:fixed;inset:0;z-index:35;pointer-events:none;opacity:0;transition:opacity 3s;
+  background:linear-gradient(180deg,rgba(4,9,13,.35),rgba(4,9,13,.82));display:flex;align-items:center;justify-content:center}
+#ending .ecard{max-width:760px;width:92%;text-align:center}
+#ending .eline{width:120px;height:1px;background:var(--gold);margin:0 auto 26px;opacity:.7}
+#ending h2{font-family:var(--serif);font-size:clamp(20px,3.4vw,32px);letter-spacing:.18em;line-height:2;color:var(--gold-hi);
+  text-shadow:0 2px 24px rgba(0,0,0,.9)}
+#ending .eyr{margin-top:26px;font-size:13px;letter-spacing:.5em;color:var(--gold);opacity:.85}
+#err{position:fixed;inset:auto 10px 10px 10px;z-index:99;background:#5c1a14;color:#ffd;padding:10px;font-size:12px;display:none;white-space:pre-wrap}
+
+@media (max-width:860px){
+  #panel{width:min(300px,72vw);top:auto;bottom:150px;max-height:38vh;display:none}
+  #panel.open{display:block}
+  #panelToggle{display:block!important}
+  #compass{right:16px;top:150px}
+  #legend{top:150px}
+  .tn{min-width:58px}
+}
+#panelToggle{display:none;position:fixed;right:16px;top:92px;z-index:21;background:var(--panel);
+  border:1px solid var(--gold-dim);color:var(--gold-hi);font-size:12px;letter-spacing:.2em;padding:6px 12px;cursor:pointer}
+</style>
+</head>
+<body>
+<canvas id="c3d"></canvas>
+
+<div id="topbar" class="gfx">
+  <div id="liveBox"><span id="liveDot"></span><b>歷史特別節目</b></div>
+  <div id="titleBox"><h1>乙未戰役 一八九五</h1><div class="sub">臺灣保衛戰全紀錄 ─ 戰況中心</div></div>
+  <div id="dateBox"><div class="dl">戰局時間</div><div class="dv" id="dateVal">1895年4月</div></div>
+</div>
+
+<div id="legend" class="gfx">
+  <div class="lg"><span class="sw" style="background:#e05244"></span>日軍(近衛師團・第二師團等)</div>
+  <div class="lg"><span class="sw" style="background:#5b8ff0"></span>民主國軍・黑旗軍・地方義軍</div>
+</div>
+<div id="compass" class="gfx"><div id="needle">北</div></div>
+<button id="panelToggle">戰情</button>
+
+<div id="panel"></div>
+
+<div id="tickerWrap" class="gfx"><div id="tickTag">戰況速報</div><div id="tickerInner"></div></div>
+
+<div id="timeline">
+  <div id="tnodes"></div>
+  <div id="tctrl">
+    <button id="btnPrev">⏮ 上一階段</button>
+    <button id="btnPlay">⏸ 暫停</button>
+    <button id="btnNext">下一階段 ⏭</button>
+    <span id="autoLab">自動推進中</span>
+  </div>
+</div>
+
+<div id="hint" class="gfx">拖曳旋轉視角 ｜ 滾輪/雙指縮放 ｜ 點擊時間軸跳轉階段</div>
+<div id="heatfx"></div><div id="vig" class="gfx"></div>
+
+<div id="intro">
+  <div id="introCard">
+    <div class="ibadge">電視特別節目</div>
+    <h1>乙未戰役</h1>
+    <div class="yr">一八九五</div>
+    <div class="il">日軍接收臺灣 ─ 臺灣民主國・黑旗軍・地方義軍的家園保衛戰<br>
+    澳底登陸 ・ 基隆攻防 ・ 臺北失守 ・ 桃竹苗抵抗 ・ 八卦山會戰 ・ 南北夾擊臺南</div>
+    <div class="note">本節目為教育用途之歷史模擬。兵力規模、行軍路線與陣型為概略示意,<br>史實細節以學術研究為準。內容不美化戰爭,亦不將殖民佔領呈現為勝利宣傳。</div>
+    <button id="startBtn">開始播映 ▶</button>
+  </div>
+</div>
+
+<div id="ending">
+  <div class="ecard">
+    <div class="eline"></div>
+    <h2>乙未戰役:臺灣進入日本殖民統治前,<br>人民保衛家園的重要歷史記憶。</h2>
+    <div class="eyr">─ 一八九五年底 ─</div>
+  </div>
+</div>
+<div id="err"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+"use strict";
+/* ══════════════ 乙未戰役 1895 ・ 3D 戰況模擬 ══════════════ */
+const CFG = { S: 62, lon0: 120.9, lat0: 23.6 };
+function GV(lon, lat, y) {
+  return new THREE.Vector3((lon - CFG.lon0) * CFG.S, y || 0, (CFG.lat0 - lat) * CFG.S);
+}
+
+/* ── 臺灣海岸輪廓(概略) ── */
+const OUTLINE = [
+[121.40,25.30],[121.62,25.30],[121.75,25.16],[121.92,25.05],[121.86,24.90],
+[121.90,24.60],[121.82,24.45],[121.65,24.00],[121.52,23.50],[121.42,23.10],
+[121.25,22.80],[121.05,22.55],[120.90,22.30],[120.87,21.95],[120.74,21.90],
+[120.66,22.05],[120.55,22.30],[120.45,22.50],[120.28,22.55],[120.15,22.90],
+[120.03,23.10],[120.08,23.35],[120.10,23.70],[120.28,24.00],[120.45,24.20],
+[120.55,24.40],[120.70,24.60],[120.88,24.75],[121.00,24.85],[121.10,25.02],
+[121.05,25.10],[121.20,25.18],[121.40,25.30]
+];
+/* ── 山脈脊線 ── */
+const RIDGES = [
+{ pts: [[121.50,24.62],[121.35,24.30],[121.22,23.95],[121.06,23.50],[120.96,23.12],[120.86,22.75],[120.76,22.40]], amp: 17, sig: 0.17 }, // 中央山脈
+{ pts: [[121.38,24.78],[121.14,24.48],[120.98,24.22]], amp: 12, sig: 0.12 },                                                            // 雪山山脈
+{ pts: [[120.80,23.65],[120.72,23.42]], amp: 9, sig: 0.11 },                                                                             // 阿里山山脈
+{ pts: [[120.585,24.062],[120.605,23.975]], amp: 5.5, sig: 0.055 }                                                                        // 八卦山台地
+];
+/* ── 河川 ── */
+const RIVERS = [
+{ name:"淡水河", pts:[[121.44,25.18],[121.48,25.06],[121.42,24.96],[121.33,24.88]] },
+{ name:"大甲溪", pts:[[120.53,24.27],[120.74,24.26],[120.94,24.30]] },
+{ name:"濁水溪", pts:[[120.26,23.80],[120.54,23.80],[120.82,23.73]] },
+{ name:"曾文溪", pts:[[120.07,23.08],[120.30,23.12],[120.50,23.21]] },
+{ name:"下淡水溪", pts:[[120.42,22.46],[120.51,22.70],[120.63,22.96]] }
+];
+/* ── 地名 ── */
+const CITIES = [
+{ n:"澳底",   lon:121.83, lat:25.02, k:"port" },
+{ n:"基隆",   lon:121.74, lat:25.13, k:"port" },
+{ n:"淡水",   lon:121.44, lat:25.17, k:"port" },
+{ n:"臺北城", lon:121.51, lat:25.04, k:"cap"  },
+{ n:"三角湧", lon:121.37, lat:24.93, k:"town" },
+{ n:"桃園",   lon:121.30, lat:24.99, k:"town" },
+{ n:"新竹",   lon:120.97, lat:24.80, k:"city" },
+{ n:"苗栗",   lon:120.82, lat:24.56, k:"city" },
+{ n:"臺中",   lon:120.68, lat:24.14, k:"town" },
+{ n:"彰化",   lon:120.53, lat:24.09, k:"city" },
+{ n:"八卦山", lon:120.585,lat:24.045,k:"mtn"  },
+{ n:"斗六",   lon:120.54, lat:23.71, k:"city" },
+{ n:"嘉義",   lon:120.45, lat:23.48, k:"city" },
+{ n:"布袋",   lon:120.17, lat:23.38, k:"port" },
+{ n:"臺南府城",lon:120.20, lat:23.00, k:"cap"  },
+{ n:"打狗",   lon:120.28, lat:22.62, k:"port" },
+{ n:"枋寮",   lon:120.59, lat:22.37, k:"port" }
+];
+const REGIONS = [
+{ n:"臺 灣 海 峽", lon:119.72, lat:23.85, fs:64, a:.55 },
+{ n:"太 平 洋",    lon:122.15, lat:23.30, fs:64, a:.55 },
+{ n:"中央山脈",    lon:121.08, lat:23.55, fs:44, a:.65 }
+];
+
+/* ── 幾何工具 ── */
+function pInPoly(x, y, poly) {
+  let inside = false;
+  for (let i = 0, j = poly.length - 1; i < poly.length; j = i++) {
+    const xi = poly[i][0], yi = poly[i][1], xj = poly[j][0], yj = poly[j][1];
+    if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) inside = !inside;
+  }
+  return inside;
+}
+function dSeg(px, py, ax, ay, bx, by) {
+  const dx = bx - ax, dy = by - ay, L2 = dx * dx + dy * dy;
+  let t = L2 ? ((px - ax) * dx + (py - ay) * dy) / L2 : 0;
+  t = Math.max(0, Math.min(1, t));
+  const qx = ax + t * dx, qy = ay + t * dy;
+  return Math.hypot(px - qx, py - qy);
+}
+function dPolyline(x, y, pts, closed) {
+  let d = 1e9;
+  const n = closed ? pts.length : pts.length - 1;
+  for (let i = 0; i < n; i++) {
+    const a = pts[i], b = pts[(i + 1) % pts.length];
+    d = Math.min(d, dSeg(x, y, a[0], a[1], b[0], b[1]));
+  }
+  return d;
+}
+function sstep(a, b, x) { const t = Math.max(0, Math.min(1, (x - a) / (b - a))); return t * t * (3 - 2 * t); }
+function lerp(a, b, t) { return a + (b - a) * t; }
+function easeIO(t) { return t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2; }
+function mixHex(c1, c2, t) {
+  const a = new THREE.Color(c1), b = new THREE.Color(c2);
+  return a.lerp(b, t);
+}
+/* ── 地形高度函式 ── */
+function mountainH(lon, lat) {
+  let h = 0;
+  for (const r of RIDGES) {
+    const d = dPolyline(lon, lat, r.pts, false);
+    h = Math.max(h, r.amp * Math.exp(-(d * d) / (r.sig * r.sig)));
+  }
+  h += 0.9 * Math.abs(Math.sin(lon * 23.7) * Math.cos(lat * 19.3)) * Math.min(1, h * .25);
+  return h;
+}
+function terrainH(lon, lat) {
+  const inside = pInPoly(lon, lat, OUTLINE);
+  const dE = dPolyline(lon, lat, OUTLINE, true);
+  if (!inside) return -0.5 - 1.1 * sstep(0, 0.12, dE);
+  const f = sstep(0, 0.09, dE);
+  const noise = 0.35 * Math.sin(lon * 55) * Math.cos(lat * 47) * f;
+  return 0.9 * f + mountainH(lon, lat) * Math.min(1, f * 1.4) + noise;
+}
+function groundV(lon, lat, dy) { return GV(lon, lat, Math.max(terrainH(lon, lat), 0.4) + (dy || 0)); }
+</script>
+<script>
+"use strict";
+/* ══════════════ 場景 ══════════════ */
+let renderer, scene, camera, clock;
+const dyn = new THREE.Group();          // 每階段動態物件
+const flags = [], armies = [], arrowsA = [], markersA = [], ships = [], shells = [], battleFx = [];
+const fxSprites = [];                   // 爆炸/煙霧/火光池
+let rainPts = null, fogSprites = [], navalCfg = null, navalT = 0;
+
+function initScene() {
+  const cv = document.getElementById("c3d");
+  renderer = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+  renderer.setSize(innerWidth, innerHeight);
+  renderer.setClearColor(0x071820);
+  scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x071820, 0.0015);
+  camera = new THREE.PerspectiveCamera(46, innerWidth / innerHeight, 1, 3000);
+  clock = new THREE.Clock();
+
+  scene.add(new THREE.HemisphereLight(0xfff2d8, 0x27221a, 0.9));
+  const sun = new THREE.DirectionalLight(0xffe6b0, 0.85);
+  sun.position.set(140, 220, 90);
+  scene.add(sun);
+  scene.add(dyn);
+
+  buildTerrain(); buildSea(); buildGridAndRose(); buildRivers(); buildLabels(); buildRain(); buildFog();
+  addEventListener("resize", () => {
+    camera.aspect = innerWidth / innerHeight;
+    camera.updateProjectionMatrix();
+    renderer.setSize(innerWidth, innerHeight);
+  });
+}
+
+/* ── 地形(羊皮紙金色海圖風) ── */
+function buildTerrain() {
+  const W = 175, H = 255, sx = 116, sz = 168;
+  const g = new THREE.PlaneGeometry(W, H, sx, sz);
+  g.rotateX(-Math.PI / 2);
+  const pos = g.attributes.position;
+  const col = new Float32Array(pos.count * 3);
+  const cSeaD = new THREE.Color(0x0a2530), cSeaS = new THREE.Color(0x17414d);
+  const stops = [
+    [0.00, 0xd9c497], [0.16, 0xccb27f], [0.38, 0xb2915f],
+    [0.62, 0x8d7048], [0.85, 0x6f5c3e], [1.00, 0x9a8a68]
+  ];
+  for (let i = 0; i < pos.count; i++) {
+    const x = pos.getX(i), z = pos.getZ(i);
+    const lon = x / CFG.S + CFG.lon0, lat = CFG.lat0 - z / CFG.S;
+    const h = terrainH(lon, lat);
+    pos.setY(i, h);
+    const c = new THREE.Color();
+    if (h <= 0.05) {
+      const dE = dPolyline(lon, lat, OUTLINE, true);
+      c.copy(cSeaS).lerp(cSeaD, sstep(0, 0.18, dE));
+    } else {
+      const t = Math.min(1, h / 18);
+      let k = 0;
+      while (k < stops.length - 2 && t > stops[k + 1][0]) k++;
+      const a = stops[k], b = stops[k + 1];
+      c.set(a[1]).lerp(new THREE.Color(b[1]), (t - a[0]) / (b[0] - a[0]));
+      c.multiplyScalar(0.94 + 0.06 * Math.sin(lon * 91) * Math.cos(lat * 83));
+    }
+    col[i * 3] = c.r; col[i * 3 + 1] = c.g; col[i * 3 + 2] = c.b;
+  }
+  g.setAttribute("color", new THREE.BufferAttribute(col, 3));
+  g.computeVertexNormals();
+  scene.add(new THREE.Mesh(g, new THREE.MeshLambertMaterial({ vertexColors: true })));
+
+  // 海岸金線
+  const cp = OUTLINE.map(p => GV(p[0], p[1], 1.05));
+  const cg = new THREE.BufferGeometry().setFromPoints(cp);
+  scene.add(new THREE.Line(cg, new THREE.LineBasicMaterial({ color: 0xd8bc7f, transparent: true, opacity: 0.85 })));
+}
+function buildSea() {
+  const m = new THREE.Mesh(
+    new THREE.PlaneGeometry(1500, 1500),
+    new THREE.MeshBasicMaterial({ color: 0x0f3140, transparent: true, opacity: 0.5, depthWrite: false })
+  );
+  m.rotation.x = -Math.PI / 2; m.position.y = 0.35;
+  scene.add(m);
+}
+/* ── 經緯格線 + 羅盤玫瑰 ── */
+function buildGridAndRose() {
+  const pts = [];
+  for (let lon = 119.5; lon <= 122.6; lon += 0.5) { pts.push(GV(lon, 21.4, 0.55), GV(lon, 25.7, 0.55)); }
+  for (let lat = 21.5; lat <= 25.6; lat += 0.5) { pts.push(GV(119.4, lat, 0.55), GV(122.7, lat, 0.55)); }
+  const g = new THREE.BufferGeometry().setFromPoints(pts);
+  scene.add(new THREE.LineSegments(g, new THREE.LineBasicMaterial({ color: 0xd8bc7f, transparent: true, opacity: 0.10 })));
+
+  const cv = document.createElement("canvas"); cv.width = cv.height = 256;
+  const c = cv.getContext("2d");
+  c.strokeStyle = "rgba(216,188,127,.8)"; c.fillStyle = "rgba(216,188,127,.8)";
+  c.translate(128, 128); c.lineWidth = 2;
+  c.beginPath(); c.arc(0, 0, 96, 0, 7); c.stroke();
+  c.beginPath(); c.arc(0, 0, 66, 0, 7); c.stroke();
+  for (let i = 0; i < 16; i++) {
+    const a = i * Math.PI / 8, L = i % 4 === 0 ? 96 : (i % 2 === 0 ? 82 : 72);
+    c.beginPath(); c.moveTo(0, 0); c.lineTo(Math.sin(a) * L, -Math.cos(a) * L); c.stroke();
+  }
+  c.font = "bold 34px serif"; c.textAlign = "center"; c.fillText("N", 0, -102);
+  const tex = new THREE.CanvasTexture(cv);
+  const rose = new THREE.Mesh(new THREE.PlaneGeometry(34, 34),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0.7, depthWrite: false }));
+  rose.rotation.x = -Math.PI / 2;
+  rose.position.copy(GV(119.85, 22.15, 0.7));
+  scene.add(rose);
+}
+function buildRivers() {
+  for (const r of RIVERS) {
+    const pts = [];
+    for (let i = 0; i < r.pts.length; i++) {
+      const p = r.pts[i];
+      pts.push(GV(p[0], p[1], Math.max(terrainH(p[0], p[1]), 0.4) + 0.25));
+    }
+    const curve = new THREE.CatmullRomCurve3(pts);
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(curve, 32, 0.42, 5, false),
+      new THREE.MeshBasicMaterial({ color: 0x4d8ea0, transparent: true, opacity: 0.8 }));
+    scene.add(tube);
+  }
+}
+
+/* ── 文字貼圖 ── */
+const FONTS = '"PingFang TC","Microsoft JhengHei","Noto Sans TC",sans-serif';
+function textSprite(text, o) {
+  o = o || {};
+  const fs = o.fs || 34, pad = 14;
+  const cv = document.createElement("canvas"), c = cv.getContext("2d");
+  c.font = `${o.bold === false ? "" : "bold "}${fs}px ${o.serif ? "serif," : ""}${FONTS}`;
+  const w = c.measureText(text).width;
+  cv.width = Math.ceil(w + pad * 2); cv.height = fs * (o.sub ? 2.4 : 1.5) + pad;
+  const ctx = cv.getContext("2d");
+  ctx.font = `${o.bold === false ? "" : "bold "}${fs}px ${o.serif ? "serif," : ""}${FONTS}`;
+  ctx.textAlign = "center"; ctx.textBaseline = "middle";
+  ctx.lineWidth = fs / 6; ctx.strokeStyle = "rgba(4,10,14,.9)"; ctx.lineJoin = "round";
+  ctx.strokeText(text, cv.width / 2, fs * 0.85);
+  ctx.fillStyle = o.color || "#f2e2b0";
+  ctx.fillText(text, cv.width / 2, fs * 0.85);
+  if (o.sub) {
+    ctx.font = `${fs * 0.62}px ${FONTS}`;
+    ctx.lineWidth = fs / 8;
+    ctx.strokeText(o.sub, cv.width / 2, fs * 1.85);
+    ctx.fillStyle = o.subColor || "#c9b98d";
+    ctx.fillText(o.sub, cv.width / 2, fs * 1.85);
+  }
+  const tex = new THREE.CanvasTexture(cv);
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: tex, transparent: true, opacity: o.a != null ? o.a : 1, depthTest: false }));
+  const k = o.k || 0.16;
+  sp.scale.set(cv.width * k, cv.height * k, 1);
+  return sp;
+}
+function buildLabels() {
+  const kinds = { cap: [40, "#ffe9b8"], city: [32, "#ecd9a6"], port: [30, "#cfe4e8"], town: [26, "#c9b98d"], mtn: [32, "#f0cf9a"] };
+  for (const ct of CITIES) {
+    const [fs, color] = kinds[ct.k];
+    const base = groundV(ct.lon, ct.lat);
+    const mk = new THREE.Mesh(new THREE.OctahedronGeometry(ct.k === "cap" ? 1.2 : 0.85),
+      new THREE.MeshBasicMaterial({ color: ct.k === "port" ? 0x9fd3dd : 0xe0c27f }));
+    mk.position.copy(base).y += 1;
+    scene.add(mk);
+    const sp = textSprite(ct.n, { fs, color, k: 0.14 });
+    sp.position.copy(base).y += 5.4;
+    scene.add(sp);
+  }
+  for (const rg of REGIONS) {
+    const sp = textSprite(rg.n, { fs: rg.fs, color: "#b9ad8a", a: rg.a, serif: true, k: 0.2 });
+    sp.position.copy(GV(rg.lon, rg.lat, rg.n.indexOf("山") >= 0 ? 22 : 2));
+    scene.add(sp);
+  }
+}
+
+/* ══════════════ 軍旗(canvas 繪製) ══════════════ */
+function flagCanvas(type) {
+  const cv = document.createElement("canvas"); cv.width = 256; cv.height = 168;
+  const c = cv.getContext("2d");
+  if (type === "rising") {                       // 日軍旭日旗(十六條旭光)
+    c.fillStyle = "#f3ede2"; c.fillRect(0, 0, 256, 168);
+    const cx = 128, cy = 84;
+    c.fillStyle = "#c33327";
+    for (let i = 0; i < 16; i++) {
+      const a0 = (i * 2) * Math.PI / 16, a1 = (i * 2 + 1) * Math.PI / 16;
+      c.beginPath(); c.moveTo(cx, cy);
+      c.arc(cx, cy, 210, a0, a1); c.closePath(); c.fill();
+    }
+    c.beginPath(); c.arc(cx, cy, 40, 0, 7); c.fill();
+  } else if (type === "tiger") {                 // 臺灣民主國 藍地黃虎旗
+    c.fillStyle = "#1d3f8c"; c.fillRect(0, 0, 256, 168);
+    c.strokeStyle = "#e8c85a"; c.lineWidth = 5; c.strokeRect(5, 5, 246, 158);
+    c.fillStyle = "#e8c85a";
+    c.beginPath(); c.ellipse(128, 96, 62, 30, -0.12, 0, 7); c.fill();           // 身
+    c.beginPath(); c.arc(62, 76, 25, 0, 7); c.fill();                           // 頭
+    c.beginPath(); c.moveTo(48,56); c.lineTo(58,42); c.lineTo(64,58); c.fill(); // 耳
+    c.beginPath(); c.moveTo(64,54); c.lineTo(76,42); c.lineTo(80,58); c.fill();
+    for (const lx of [92, 118, 146, 172]) c.fillRect(lx, 116, 12, 30);          // 腿
+    c.strokeStyle = "#e8c85a"; c.lineWidth = 9;
+    c.beginPath(); c.moveTo(188, 88); c.quadraticCurveTo(232, 66, 224, 34); c.stroke(); // 尾
+    c.strokeStyle = "#173271"; c.lineWidth = 5;                                  // 虎紋
+    for (let i = 0; i < 4; i++) { c.beginPath(); c.moveTo(96 + i * 24, 72); c.quadraticCurveTo(102 + i * 24, 96, 96 + i * 24, 118); c.stroke(); }
+    c.fillStyle = "#173271"; c.beginPath(); c.arc(56, 72, 4, 0, 7); c.fill();    // 眼
+  } else if (type === "black") {                 // 黑旗軍
+    c.fillStyle = "#101216"; c.fillRect(0, 0, 256, 168);
+    c.strokeStyle = "#cfc6ae"; c.lineWidth = 4; c.strokeRect(6, 6, 244, 156);
+    c.fillStyle = "#e6ddc4";                                                     // 白色鋸齒緣
+    for (let y = 6; y < 162; y += 24) { c.beginPath(); c.moveTo(250, y); c.lineTo(232, y + 12); c.lineTo(250, y + 24); c.fill(); }
+    c.font = `bold 88px ${FONTS}`; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = "#efe6cc"; c.fillText("劉", 118, 90);
+  } else {                                       // 地方義軍
+    c.fillStyle = "#e6d9ba"; c.fillRect(0, 0, 256, 168);
+    c.strokeStyle = "#9c3b30"; c.lineWidth = 10; c.strokeRect(5, 5, 246, 158);
+    c.font = `bold 96px ${FONTS}`; c.textAlign = "center"; c.textBaseline = "middle";
+    c.fillStyle = "#2b2318"; c.fillText("義", 128, 92);
+  }
+  return new THREE.CanvasTexture(cv);
+}
+const flagTexCache = {};
+function getFlagTex(t) { if (!flagTexCache[t]) flagTexCache[t] = flagCanvas(t); return flagTexCache[t]; }
+
+/* ══════════════ 部隊 ══════════════ */
+const soldierGeo = new THREE.ConeGeometry(0.45, 1.5, 5);
+soldierGeo.translate(0, 0.75, 0);
+const sideMat = {
+  jp:    new THREE.MeshLambertMaterial({ color: 0xd84a3c }),
+  tw:    new THREE.MeshLambertMaterial({ color: 0x4e7fe0 }),
+  black: new THREE.MeshLambertMaterial({ color: 0x2f4fa8 }),
+  yi:    new THREE.MeshLambertMaterial({ color: 0x6b93e6 })
+};
+function makeArmy(def) {
+  const grp = new THREE.Group();
+  const base = groundV(def.lon, def.lat);
+  grp.position.copy(base);
+  grp.rotation.y = (def.rot || 0) * Math.PI / 180;
+  const n = def.n || 140;
+  const matKey = def.side === "jp" ? "jp" : (def.flag === "black" ? "black" : (def.flag === "yi" ? "yi" : "tw"));
+  const im = new THREE.InstancedMesh(soldierGeo, sideMat[matKey], n);
+  const cols = def.cols || Math.ceil(Math.sqrt(n) * 1.7);
+  const dummy = new THREE.Object3D();
+  for (let i = 0; i < n; i++) {
+    const r = Math.floor(i / cols), q = i % cols;
+    dummy.position.set((q - cols / 2) * 1.15 + (Math.random() - .5) * .5, 0, r * 1.25 + (Math.random() - .5) * .5);
+    dummy.rotation.y = (Math.random() - .5) * .3;
+    const s = 0.85 + Math.random() * .3;
+    dummy.scale.set(s, s, s);
+    dummy.updateMatrix();
+    im.setMatrixAt(i, dummy.matrix);
+  }
+  im.instanceMatrix.needsUpdate = true;
+  grp.add(im);
+  // 旗桿與軍旗
+  const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.14, 11, 5),
+    new THREE.MeshLambertMaterial({ color: 0x6b6152 }));
+  pole.position.y = 5.5; grp.add(pole);
+  const fg = new THREE.PlaneGeometry(7, 4.4, 10, 1);
+  const fm = new THREE.Mesh(fg, new THREE.MeshBasicMaterial({ map: getFlagTex(def.flag), side: THREE.DoubleSide }));
+  fm.position.set(3.55, 9, 0); grp.add(fm);
+  flags.push(fm);
+  // 部隊名 + 指揮官
+  const lbl = textSprite(def.label, {
+    fs: 30, color: def.side === "jp" ? "#ffb9ad" : "#bcd3ff",
+    sub: def.cmdr ? "指揮:" + def.cmdr : null, subColor: "#e2d3a2", k: 0.15
+  });
+  lbl.position.y = 15; grp.add(lbl);
+  grp.userData = { move: def.move ? GV(def.lon + def.move[0], def.lat + def.move[1]).sub(base).setY(0) : null, t: 0, base: base.clone(), def };
+  dyn.add(grp); armies.push(grp);
+  return grp;
+}
+
+/* ══════════════ 軍艦 ══════════════ */
+function makeShip(def) {
+  const g = new THREE.Group();
+  const hull = new THREE.Mesh(new THREE.BoxGeometry(8, 1.5, 2.2), new THREE.MeshLambertMaterial({ color: 0x39424a }));
+  hull.position.y = 0.7; g.add(hull);
+  const bow = new THREE.Mesh(new THREE.ConeGeometry(1.1, 2.6, 4), new THREE.MeshLambertMaterial({ color: 0x39424a }));
+  bow.rotation.z = -Math.PI / 2; bow.rotation.y = Math.PI / 4; bow.position.set(5.2, 0.7, 0); g.add(bow);
+  const sup = new THREE.Mesh(new THREE.BoxGeometry(3, 1.3, 1.5), new THREE.MeshLambertMaterial({ color: 0x59666f }));
+  sup.position.y = 2; g.add(sup);
+  const fun = new THREE.Mesh(new THREE.CylinderGeometry(0.45, 0.5, 1.9, 6), new THREE.MeshLambertMaterial({ color: 0x22262a }));
+  fun.position.set(-1.4, 3, 0); g.add(fun);
+  for (const mx of [3, -3.4]) {
+    const mast = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 4.4, 4), new THREE.MeshLambertMaterial({ color: 0x555 }));
+    mast.position.set(mx, 3.4, 0); g.add(mast);
+  }
+  const fl = new THREE.Mesh(new THREE.PlaneGeometry(2.3, 1.5), new THREE.MeshBasicMaterial({ map: getFlagTex("rising"), side: THREE.DoubleSide }));
+  fl.position.set(-4.6, 4.6, 0); g.add(fl);
+  g.position.copy(GV(def.lon, def.lat, 0.9));
+  g.rotation.y = (def.rot || 0) * Math.PI / 180;
+  g.userData = { ph: Math.random() * 9 };
+  dyn.add(g); ships.push(g);
+  if (def.label) {
+    const lbl = textSprite(def.label, { fs: 26, color: "#ffc4b8", k: 0.13 });
+    lbl.position.y = 8; g.add(lbl);
+  }
+  return g;
+}
+
+/* ══════════════ 進軍箭頭 ══════════════ */
+function stripeTex(color) {
+  const cv = document.createElement("canvas"); cv.width = 64; cv.height = 8;
+  const c = cv.getContext("2d");
+  c.fillStyle = color; c.fillRect(0, 0, 40, 8);
+  const t = new THREE.CanvasTexture(cv);
+  t.wrapS = t.wrapT = THREE.RepeatWrapping;
+  return t;
+}
+function makeArrow(def) {
+  const pts = def.pts.map(p => GV(p[0], p[1], Math.max(terrainH(p[0], p[1]), 0.4) + 1.8));
+  const curve = new THREE.CatmullRomCurve3(pts);
+  const len = curve.getLength();
+  const col = def.color === "blue" ? "#6f9cf5" : "#ef5b4a";
+  const tex = stripeTex(col);
+  tex.repeat.set(len / 7, 1);
+  const tube = new THREE.Mesh(
+    new THREE.TubeGeometry(curve, 64, def.thin ? 0.35 : 0.55, 6, false),
+    new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: def.color === "blue" ? 0.75 : 0.9, depthWrite: false })
+  );
+  dyn.add(tube);
+  arrowsA.push({ tex, sp: def.color === "blue" ? -1.6 : 2.2 });
+  const end = curve.getPoint(1), tan = curve.getTangent(1);
+  const head = new THREE.Mesh(new THREE.ConeGeometry(1.5, 4, 8),
+    new THREE.MeshBasicMaterial({ color: col, transparent: true, opacity: 0.95 }));
+  head.position.copy(end);
+  head.quaternion.setFromUnitVectors(new THREE.Vector3(0, 1, 0), tan.normalize());
+  dyn.add(head);
+}
+
+/* ══════════════ 標記 ══════════════ */
+function radialTex(inner, outer) {
+  const cv = document.createElement("canvas"); cv.width = cv.height = 128;
+  const c = cv.getContext("2d");
+  const g = c.createRadialGradient(64, 64, 4, 64, 64, 64);
+  g.addColorStop(0, inner); g.addColorStop(1, outer);
+  c.fillStyle = g; c.fillRect(0, 0, 128, 128);
+  return new THREE.CanvasTexture(cv);
+}
+const TEX = {};
+function getTex(k) {
+  if (TEX[k]) return TEX[k];
+  const m = {
+    boom:  ["rgba(255,220,150,1)", "rgba(230,80,20,0)"],
+    smoke: ["rgba(150,150,150,.65)", "rgba(120,120,120,0)"],
+    flash: ["rgba(255,255,210,1)", "rgba(255,200,80,0)"],
+    fogc:  ["rgba(235,240,240,.42)", "rgba(235,240,240,0)"],
+    amb:   ["rgba(255,236,170,1)", "rgba(255,200,60,0)"],
+    mem:   ["rgba(255,244,210,.95)", "rgba(240,210,120,0)"]
+  }[k];
+  TEX[k] = radialTex(m[0], m[1]);
+  return TEX[k];
+}
+function makeMarker(def) {
+  const base = groundV(def.lon, def.lat, 1.5);
+  let obj;
+  if (def.type === "fall") {
+    obj = new THREE.Mesh(new THREE.RingGeometry(2.2, 3.1, 32),
+      new THREE.MeshBasicMaterial({ color: 0xff5a44, transparent: true, side: THREE.DoubleSide, depthWrite: false }));
+    obj.rotation.x = -Math.PI / 2;
+  } else {
+    const col = def.type === "ambush" ? "amb" : (def.type === "landing" ? "flash" : (def.type === "mem" ? "mem" : "boom"));
+    obj = new THREE.Sprite(new THREE.SpriteMaterial({ map: getTex(col), transparent: true, depthWrite: false }));
+    obj.scale.set(6, 6, 1);
+  }
+  obj.position.copy(base);
+  dyn.add(obj);
+  markersA.push({ obj, ph: Math.random() * 9, type: def.type });
+  if (def.label) {
+    const colorMap = { ambush: "#ffe6a0", fall: "#ffb0a4", landing: "#ffd9c0", battle: "#ffcf9a", retreat: "#a9c4ff", mem: "#f4e8c6" };
+    const lbl = textSprite(def.label, { fs: 26, color: colorMap[def.type] || "#f2e2b0", k: 0.13 });
+    lbl.position.copy(base).y += 6.5;
+    dyn.add(lbl);
+  }
+}
+
+/* ══════════════ 特效 ══════════════ */
+function spawnFx(kind, pos, maxS, life) {
+  const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: getTex(kind), transparent: true, depthWrite: false }));
+  sp.position.copy(pos);
+  sp.userData = { t: 0, life, maxS, kind, rise: kind === "smoke" ? 2.4 : 0.4 };
+  sp.scale.set(0.5, 0.5, 1);
+  dyn.add(sp); fxSprites.push(sp);
+}
+function updateFx(dt) {
+  for (let i = fxSprites.length - 1; i >= 0; i--) {
+    const s = fxSprites[i], u = s.userData;
+    u.t += dt;
+    const p = u.t / u.life;
+    if (p >= 1) { dyn.remove(s); s.material.dispose(); fxSprites.splice(i, 1); continue; }
+    const sc = 0.5 + u.maxS * (u.kind === "flash" ? Math.sin(p * Math.PI) : p);
+    s.scale.set(sc, sc, 1);
+    s.material.opacity = u.kind === "smoke" ? 0.55 * (1 - p) : 1 - p * p;
+    s.position.y += u.rise * dt;
+  }
+  // 會戰特效發射器
+  for (const b of battleFx) {
+    if (Math.random() < b.k * dt * 6) spawnFx("boom", b.pos.clone().add(rndV(b.r)), 3 + Math.random() * 3.5 * b.k, 0.7);
+    if (Math.random() < b.k * dt * 3) spawnFx("smoke", b.pos.clone().add(rndV(b.r)), 5 + Math.random() * 4, 3.2);
+    if (Math.random() < b.k * dt * 9) spawnFx("flash", b.pos.clone().add(rndV(b.r * 1.2)), 1.1, 0.14);
+  }
+  // 艦砲
+  if (navalCfg) {
+    navalT -= dt;
+    if (navalT <= 0 && ships.length) {
+      navalT = 0.9 + Math.random() * 0.9;
+      const ship = ships[Math.floor(Math.random() * ships.length)];
+      const tgt = navalCfg[Math.floor(Math.random() * navalCfg.length)];
+      const from = ship.position.clone().setY(2.2);
+      spawnFx("flash", from, 2.4, 0.16);
+      const sh = new THREE.Mesh(new THREE.SphereGeometry(0.42, 6, 6),
+        new THREE.MeshBasicMaterial({ color: 0xffd28a }));
+      sh.userData = { t: 0, life: 1.35, from, to: groundV(tgt[0], tgt[1], 0.5) };
+      dyn.add(sh); shells.push(sh);
+    }
+  }
+  for (let i = shells.length - 1; i >= 0; i--) {
+    const s = shells[i], u = s.userData;
+    u.t += dt;
+    const p = u.t / u.life;
+    if (p >= 1) {
+      spawnFx("boom", u.to, 7, 0.8); spawnFx("smoke", u.to, 8, 3.6);
+      dyn.remove(s); s.geometry.dispose(); s.material.dispose(); shells.splice(i, 1); continue;
+    }
+    s.position.lerpVectors(u.from, u.to, p);
+    s.position.y += Math.sin(p * Math.PI) * 15;
+  }
+}
+function rndV(r) { return new THREE.Vector3((Math.random() - .5) * r * 2, Math.random() * 1.5, (Math.random() - .5) * r * 2); }
+
+/* ── 梅雨 ── */
+function buildRain() {
+  const N = 1400, arr = new Float32Array(N * 3);
+  for (let i = 0; i < N; i++) {
+    arr[i * 3] = (Math.random() - .5) * 260;
+    arr[i * 3 + 1] = Math.random() * 90;
+    arr[i * 3 + 2] = (Math.random() - .5) * 300;
+  }
+  const g = new THREE.BufferGeometry();
+  g.setAttribute("position", new THREE.BufferAttribute(arr, 3));
+  rainPts = new THREE.Points(g, new THREE.PointsMaterial({ color: 0x9db8c8, size: 0.9, transparent: true, opacity: 0.55 }));
+  rainPts.visible = false;
+  scene.add(rainPts);
+}
+function updateRain(dt) {
+  if (!rainPts.visible) return;
+  const p = rainPts.geometry.attributes.position;
+  for (let i = 0; i < p.count; i++) {
+    let y = p.getY(i) - 62 * dt;
+    if (y < 0) y = 90;
+    p.setY(i, y);
+  }
+  p.needsUpdate = true;
+}
+/* ── 山霧 ── */
+function buildFog() {
+  const ridge = RIDGES[0].pts;
+  for (let i = 0; i < 10; i++) {
+    const a = ridge[i % ridge.length];
+    const sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: getTex("fogc"), transparent: true, opacity: 0.55, depthWrite: false }));
+    sp.position.copy(GV(a[0] + (Math.random() - .5) * .25, a[1] + (Math.random() - .5) * .25, 14 + Math.random() * 8));
+    sp.scale.set(46 + Math.random() * 30, 20, 1);
+    sp.userData = { ph: Math.random() * 9 };
+    sp.visible = false;
+    scene.add(sp); fogSprites.push(sp);
+  }
+}
+</script>
+<script>
+"use strict";
+/* ══════════════ 十階段戰役資料 ══════════════ */
+const PHASES = [
+{ short:"序幕", dshort:"1895.4-5", date:"1895年4–5月", title:"馬關割臺・民主國成立", sub:"戰前情勢 ─ 戰雲籠罩全島",
+  desc:"甲午戰敗,4月17日《馬關條約》將臺灣、澎湖割讓日本。5月25日,臺北士紳擁巡撫唐景崧成立「臺灣民主國」,年號永清;丘逢甲督辦義勇,劉永福率黑旗軍鎮守臺南。同時,近衛師團在北白川宮能久親王率領下自沖繩南下,首任總督樺山資紀隨艦隊抵臺。",
+  cam:{lon:120.9,lat:23.6,dist:340,el:1.05,az:-0.25}, cam2:{lon:120.9,lat:23.6,dist:300,el:1.0,az:0.35}, dur:16,
+  armies:[
+    {side:"tw",lon:121.51,lat:25.04,n:170,flag:"tiger",label:"民主國軍・廣勇",cmdr:"唐景崧",rot:180},
+    {side:"tw",lon:120.20,lat:23.00,n:170,flag:"black",label:"黑旗軍",cmdr:"劉永福"},
+    {side:"tw",lon:120.86,lat:24.60,n:120,flag:"yi",label:"各地義勇・團練",cmdr:"丘逢甲"}],
+  ships:[{lon:122.10,lat:25.42,rot:215,label:"近衛師團船團"},{lon:122.24,lat:25.30,rot:215},{lon:121.98,lat:25.52,rot:215}],
+  arrows:[{pts:[[122.55,25.72],[122.18,25.42],[121.96,25.16]],color:"red"}],
+  markers:[], battles:[], naval:null,
+  wx:{},
+  power:{jt:"日軍首波・近衛師團",jv:58,jtx:"約1.5萬(全期增至3.7萬+軍伕2.6萬)",tt:"臺方守軍",tv:42,ttx:"正規軍約3.3萬+義軍數萬",
+    note:"日軍配備村田銃、野山砲與近代艦隊;臺方槍械新舊混雜,火繩槍、土砲仍多,訓練參差。"},
+  cmds:{j:["樺山資紀(總督)","北白川宮能久親王"],t:["唐景崧(總統)","丘逢甲(義勇統領)","劉永福(大將軍)"]},
+  evts:["4月17日 《馬關條約》簽訂,臺灣、澎湖割讓","5月25日 臺灣民主國成立,年號「永清」","5月27日 近衛師團自沖繩中城灣啟航"] },
+
+{ short:"澳底登陸", dshort:"5.29", date:"1895年5月29日", title:"澳底登陸", sub:"近衛師團搶灘東北角",
+  desc:"近衛師團避開防務較嚴的基隆正面,選在東北角澳底搶灘。當地守備單薄,登陸幾乎未遇抵抗;日軍旋即翻越三貂嶺,冒雨向瑞芳、基隆方向推進,北臺門戶告急。",
+  cam:{lon:121.82,lat:25.02,dist:108,el:0.78,az:0.55}, cam2:{lon:121.80,lat:25.05,dist:86,el:0.7,az:0.15}, dur:16,
+  armies:[
+    {side:"jp",lon:121.85,lat:25.00,n:220,flag:"rising",label:"近衛師團(登陸部隊)",cmdr:"北白川宮能久親王",rot:250,move:[-0.05,0.02]},
+    {side:"tw",lon:121.80,lat:25.11,n:90,flag:"tiger",label:"廣勇守備隊",rot:130}],
+  ships:[{lon:121.93,lat:25.12,rot:210,label:"樺山資紀座艦"},{lon:122.00,lat:25.06,rot:210},{lon:121.88,lat:25.18,rot:210}],
+  arrows:[{pts:[[121.94,25.10],[121.85,25.01],[121.77,25.03],[121.80,25.09]],color:"red"}],
+  markers:[{type:"landing",lon:121.83,lat:25.02,label:"5.29 澳底登陸"},{type:"battle",lon:121.80,lat:25.095,label:"瑞芳前哨戰"}],
+  battles:[{lon:121.80,lat:25.095,k:0.7,r:3}], naval:null,
+  wx:{rain:true,fog:true},
+  power:{jt:"近衛師團",jv:72,jtx:"約1.5萬",tt:"北部前線守軍",tv:28,ttx:"兵力分散,前線僅數百",
+    note:"守軍未料日軍捨基隆取澳底,灘頭幾無設防。"},
+  cmds:{j:["北白川宮能久親王","樺山資紀"],t:["唐景崧"]},
+  evts:["5月29日下午 近衛師團澳底登陸","5月30日 翻越三貂嶺","5月31日 進逼瑞芳"] },
+
+{ short:"基隆攻防", dshort:"6.2-3", date:"1895年6月2–3日", title:"基隆攻防", sub:"艦砲壓制・獅球嶺失守",
+  desc:"6月2日,清廷代表李經方與樺山資紀在基隆外海船上完成交割手續。翌日日軍海陸並進:艦砲自外海壓制獅球嶺砲臺,步兵側翼強攻,守軍潰散,北部門戶洞開;潰兵湧入臺北,城內秩序瀕臨崩解。",
+  cam:{lon:121.74,lat:25.12,dist:92,el:0.68,az:0.1}, cam2:{lon:121.74,lat:25.11,dist:80,el:0.62,az:-0.35}, dur:16,
+  armies:[
+    {side:"jp",lon:121.80,lat:25.07,n:240,flag:"rising",label:"近衛師團主力",cmdr:"北白川宮能久親王",rot:280,move:[-0.05,0.03]},
+    {side:"tw",lon:121.715,lat:25.095,n:130,flag:"tiger",label:"獅球嶺守軍",rot:90}],
+  ships:[{lon:121.72,lat:25.245,rot:180,label:"常備艦隊"},{lon:121.81,lat:25.225,rot:190},{lon:121.60,lat:25.33,rot:170}],
+  arrows:[{pts:[[121.84,25.01],[121.80,25.08],[121.755,25.115]],color:"red"}],
+  markers:[{type:"fall",lon:121.74,lat:25.13,label:"6.3 基隆陷落"},{type:"battle",lon:121.715,lat:25.093,label:"獅球嶺攻防"}],
+  battles:[{lon:121.73,lat:25.105,k:1.6,r:4}], naval:[[121.74,25.13],[121.715,25.095]],
+  wx:{rain:true},
+  power:{jt:"日軍(海陸協同)",jv:75,jtx:"步兵+艦砲火力",tt:"基隆守軍",tv:25,ttx:"砲臺舊式、指揮混亂",
+    note:"艦砲射程與火力全面壓制岸防,守軍士氣迅速崩潰。"},
+  cmds:{j:["樺山資紀","北白川宮能久親王"],t:["唐景崧"]},
+  evts:["6月2日 李經方與樺山資紀船上完成交割","6月3日 艦砲轟擊,基隆、獅球嶺相繼陷落","守軍潰退臺北,城內大亂"] },
+
+{ short:"臺北失守", dshort:"6.4-17", date:"1895年6月4–17日", title:"臺北失守", sub:"總統內渡・無血開城",
+  desc:"6月4日夜,總統唐景崧化裝內渡廈門,民主國中樞瓦解;臺北城陷入潰兵劫掠的混亂,士紳遣辜顯榮出城引路。6月7日,日軍未經戰鬥進入臺北城;6月17日樺山資紀舉行「始政式」。但戰爭遠未結束──真正的抵抗,此刻才要開始。",
+  cam:{lon:121.51,lat:25.05,dist:98,el:0.8,az:0.15}, cam2:{lon:121.51,lat:25.04,dist:82,el:0.72,az:-0.1}, dur:16,
+  armies:[
+    {side:"jp",lon:121.57,lat:25.075,n:240,flag:"rising",label:"近衛師團",cmdr:"北白川宮能久親王",rot:235,move:[-0.04,-0.025]},
+    {side:"tw",lon:121.495,lat:25.028,n:70,flag:"tiger",label:"潰散守軍"}],
+  ships:[],
+  arrows:[{pts:[[121.74,25.12],[121.62,25.08],[121.535,25.05]],color:"red"},
+          {pts:[[121.50,25.06],[121.44,25.17],[121.31,25.29]],color:"blue",thin:true}],
+  markers:[{type:"fall",lon:121.51,lat:25.04,label:"6.7 無血入城"},{type:"retreat",lon:121.44,lat:25.19,label:"唐景崧自淡水內渡"}],
+  battles:[{lon:121.51,lat:25.04,k:0.5,r:3}], naval:null,
+  wx:{rain:true},
+  power:{jt:"日軍",jv:78,jtx:"兵不血刃進城",tt:"民主國北部軍",tv:22,ttx:"主帥先遁,未戰而潰",
+    note:"北部正規軍瓦解;抗戰重心自此轉移到地方義軍身上。"},
+  cmds:{j:["樺山資紀","北白川宮能久親王"],t:["唐景崧(內渡)","丘逢甲(旋亦離臺)"]},
+  evts:["6月4日 唐景崧化裝內渡廈門","6月7日 日軍進入臺北城","6月17日 樺山資紀舉行「始政式」"] },
+
+{ short:"桃竹苗抵抗", dshort:"6-8月", date:"1895年6月中–8月", title:"桃竹苗:義軍崛起", sub:"客家義軍與新楚軍的游擊戰",
+  desc:"日軍南下桃竹苗,遭遇吳湯興、姜紹祖、徐驤等客家義軍與新楚軍節節阻擊:三角湧隆恩埔、分水崙伏擊重創日軍運輸縱隊;新竹雖於6月22日失守,義軍仍屢次反攻。7月,年僅二十歲的姜紹祖兵敗被俘,吞鴉片殉死。梅雨、酷暑與瘧疾蔓延,日軍非戰鬥減員急遽攀升。",
+  cam:{lon:121.05,lat:24.80,dist:150,el:0.85,az:0.1}, cam2:{lon:121.00,lat:24.75,dist:126,el:0.78,az:-0.35}, dur:18,
+  armies:[
+    {side:"jp",lon:121.28,lat:24.97,n:240,flag:"rising",label:"近衛師團主力",cmdr:"北白川宮能久親王",rot:215,move:[-0.09,-0.06]},
+    {side:"jp",lon:121.37,lat:24.905,n:110,flag:"rising",label:"輜重護送縱隊",rot:205},
+    {side:"tw",lon:120.94,lat:24.73,n:150,flag:"yi",label:"義軍",cmdr:"吳湯興",rot:30},
+    {side:"tw",lon:121.06,lat:24.70,n:110,flag:"yi",label:"北埔義軍",cmdr:"姜紹祖",rot:0},
+    {side:"tw",lon:120.88,lat:24.63,n:130,flag:"yi",label:"義軍",cmdr:"徐驤",rot:20},
+    {side:"tw",lon:120.82,lat:24.555,n:110,flag:"tiger",label:"新楚軍",cmdr:"楊載雲",rot:15}],
+  ships:[],
+  arrows:[{pts:[[121.51,25.03],[121.30,24.98],[121.10,24.88],[120.99,24.81]],color:"red"},
+          {pts:[[120.965,24.785],[120.88,24.66],[120.83,24.575]],color:"red",thin:true}],
+  markers:[{type:"ambush",lon:121.37,lat:24.93,label:"隆恩埔・分水崙伏擊"},
+           {type:"ambush",lon:121.29,lat:24.87,label:"大嵙崁游擊"},
+           {type:"ambush",lon:120.92,lat:24.76,label:"尖筆山之戰"}],
+  battles:[{lon:120.97,lat:24.80,k:1.3,r:4},{lon:121.37,lat:24.93,k:0.9,r:3}], naval:null,
+  wx:{rain:true,fog:true,heat:true,disease:true},
+  power:{jt:"日軍",jv:62,jtx:"火力、編制佔優",tt:"桃竹苗義軍",tv:38,ttx:"數千人,依託丘陵聚落",
+    note:"義軍熟悉地形、化整為零;日軍補給線屢遭截斷,病員激增。"},
+  cmds:{j:["北白川宮能久親王","山根信成"],t:["吳湯興","姜紹祖","徐驤","楊載雲"]},
+  evts:["6月22日 新竹陷落","7月中 隆恩埔、分水崙伏擊重創日軍","7月 姜紹祖被俘殉死(年僅20)","8月中 尖筆山、苗栗之戰,義軍南撤"] },
+
+{ short:"八卦山會戰", dshort:"8.27-29", date:"1895年8月27–29日", title:"八卦山會戰", sub:"乙未戰役最大規模會戰",
+  desc:"吳湯興、徐驤與黑旗軍吳彭年、七星隊據守八卦山,俯瞰彰化平原;山根信成旅團乘夜潛渡大肚溪迂迴包抄,拂曉砲兵齊射壓制。8月28日清晨白刃血戰,吳湯興、吳彭年先後陣亡,八卦山與彰化城相繼失守。此役雙方死傷慘重;戰後瘧疾大流行,日軍被迫停頓近月。",
+  cam:{lon:120.46,lat:24.09,dist:115,el:0.42,az:-1.0}, cam2:{lon:120.585,lat:24.048,dist:56,el:0.6,az:-0.25}, dur:24,
+  armies:[
+    {side:"tw",lon:120.578,lat:24.058,n:200,flag:"yi",label:"義軍防線",cmdr:"吳湯興・徐驤",rot:315,cols:22},
+    {side:"tw",lon:120.594,lat:24.030,n:150,flag:"black",label:"黑旗軍七星隊",cmdr:"吳彭年",rot:315,cols:18},
+    {side:"jp",lon:120.52,lat:24.145,n:260,flag:"rising",label:"山根旅團主力",cmdr:"山根信成",rot:150,move:[0.045,-0.065]},
+    {side:"jp",lon:120.65,lat:24.115,n:170,flag:"rising",label:"迂迴支隊",rot:215,move:[-0.045,-0.055]}],
+  ships:[],
+  arrows:[{pts:[[120.50,24.20],[120.53,24.12],[120.57,24.068]],color:"red"},
+          {pts:[[120.60,24.17],[120.66,24.10],[120.61,24.045]],color:"red"}],
+  markers:[{type:"battle",lon:120.585,lat:24.045,label:"8.28 拂曉血戰"},
+           {type:"battle",lon:120.545,lat:24.115,label:"日軍砲兵壓制陣地"},
+           {type:"fall",lon:120.53,lat:24.09,label:"8.29 彰化陷落"}],
+  battles:[{lon:120.585,lat:24.05,k:3,r:5},{lon:120.54,lat:24.095,k:1.2,r:3.5}], naval:null,
+  wx:{heat:true,disease:true},
+  power:{jt:"日軍(參戰兵力)",jv:60,jtx:"約5千,砲兵優勢",tt:"八卦山守軍",tv:40,ttx:"義軍+黑旗軍約3–5千",
+    note:"日軍以夜行迂迴與砲兵齊射取勝;守軍白刃逆襲、死戰不退,傷亡枕藉。"},
+  cmds:{j:["北白川宮能久親王","山根信成"],t:["吳湯興(陣亡)","吳彭年(陣亡)","徐驤"]},
+  evts:["8月27日夜 日軍潛渡大肚溪迂迴包抄","8月28日拂曉 砲擊齊射、白刃血戰","吳湯興、吳彭年先後陣亡","8月29日 彰化陷落;戰後瘧疾大流行,日軍停頓近月"] },
+
+{ short:"雲嘉戰線", dshort:"9-10月", date:"1895年9月–10月上旬", title:"雲嘉戰線", sub:"反攻與再陷・平民的浩劫",
+  desc:"彰化之後,疫病與補給拖住日軍;黑旗軍將領楊泗洪乘勢反攻,一度收復大莆林、斗六等地,卻在追擊中中彈陣亡。10月,大本營增派第二師團與混成第四旅團,南進重啟:斗六、大莆林相繼再失,10月9日嘉義城破。日軍在雲嘉平原的掃蕩波及村落,平民死傷慘重。",
+  cam:{lon:120.50,lat:23.58,dist:135,el:0.85,az:0.05}, cam2:{lon:120.49,lat:23.55,dist:115,el:0.8,az:0.35}, dur:17,
+  armies:[
+    {side:"jp",lon:120.53,lat:23.84,n:250,flag:"rising",label:"近衛師團",cmdr:"北白川宮能久親王",rot:190,move:[-0.03,-0.11]},
+    {side:"tw",lon:120.545,lat:23.715,n:130,flag:"yi",label:"義軍",cmdr:"徐驤・簡精華",rot:0},
+    {side:"tw",lon:120.45,lat:23.475,n:150,flag:"black",label:"黑旗軍",cmdr:"王得標",rot:0}],
+  ships:[],
+  arrows:[{pts:[[120.53,24.06],[120.54,23.86],[120.545,23.72],[120.465,23.50]],color:"red"},
+          {pts:[[120.44,23.46],[120.47,23.60],[120.52,23.69]],color:"blue",thin:true}],
+  markers:[{type:"ambush",lon:120.46,lat:23.61,label:"楊泗洪反攻・陣亡地"},
+           {type:"battle",lon:120.54,lat:23.71,label:"斗六攻防"},
+           {type:"fall",lon:120.45,lat:23.48,label:"10.9 嘉義陷落"}],
+  battles:[{lon:120.54,lat:23.71,k:1.2,r:4},{lon:120.45,lat:23.48,k:1.5,r:4}], naval:null,
+  wx:{heat:true,disease:true,supply:true},
+  power:{jt:"日軍",jv:68,jtx:"增援後恢復攻勢",tt:"黑旗軍・義軍",tv:32,ttx:"兵源、彈藥俱竭",
+    note:"日軍病員一度逾兵力三成;守軍餉盡援絕,仍逐村逐溪抵抗。"},
+  cmds:{j:["北白川宮能久親王"],t:["楊泗洪(陣亡)","王得標","徐驤","簡精華"]},
+  evts:["8月底–9月 楊泗洪反攻收復大莆林,追擊中陣亡","10月7日 斗六陷落","10月9日 嘉義陷落","日軍掃蕩波及村莊,平民死傷慘重"] },
+
+{ short:"夾擊臺南", dshort:"10.10-20", date:"1895年10月10–20日", title:"南北夾擊臺南", sub:"三路合圍・曾文溪最後防線",
+  desc:"為速取臺南,日軍三路合圍:近衛師團自嘉義沿陸路南下;伏見宮貞愛親王混成第四旅團10月10日自布袋登陸;乃木希典第二師團10月11日自枋寮登陸北上,聯合艦隊同步砲擊打狗。黑旗軍與義軍在曾文溪一線做最後抵抗,徐驤陣亡;劉永福求和不成,10月19日搭英輪內渡。",
+  cam:{lon:120.33,lat:22.95,dist:185,el:0.9,az:0}, cam2:{lon:120.30,lat:23.00,dist:158,el:0.85,az:-0.4}, dur:18,
+  armies:[
+    {side:"jp",lon:120.33,lat:23.24,n:220,flag:"rising",label:"近衛師團",cmdr:"北白川宮能久親王",rot:195,move:[-0.03,-0.09]},
+    {side:"jp",lon:120.18,lat:23.36,n:180,flag:"rising",label:"混成第四旅團",cmdr:"伏見宮貞愛親王",rot:165,move:[0.02,-0.11]},
+    {side:"jp",lon:120.56,lat:22.42,n:240,flag:"rising",label:"第二師團",cmdr:"乃木希典",rot:300,move:[-0.11,0.09]},
+    {side:"tw",lon:120.30,lat:23.105,n:180,flag:"black",label:"黑旗軍・義軍殘部",cmdr:"劉永福(坐鎮臺南)",rot:0,cols:24},
+    {side:"tw",lon:120.285,lat:22.645,n:80,flag:"tiger",label:"打狗守軍",rot:180}],
+  ships:[{lon:119.99,lat:23.42,rot:120,label:"布袋船團"},{lon:120.50,lat:22.24,rot:330,label:"枋寮船團"},
+         {lon:120.10,lat:22.56,rot:60,label:"艦隊(砲擊打狗)"},{lon:120.03,lat:22.66,rot:70}],
+  arrows:[{pts:[[120.45,23.46],[120.35,23.26],[120.26,23.09]],color:"red"},
+          {pts:[[120.09,23.42],[120.18,23.36],[120.25,23.17]],color:"red"},
+          {pts:[[120.57,22.34],[120.45,22.47],[120.31,22.63],[120.23,22.88]],color:"red"},
+          {pts:[[120.17,23.00],[120.02,23.03],[119.83,23.06]],color:"blue",thin:true}],
+  markers:[{type:"landing",lon:120.17,lat:23.38,label:"10.10 布袋登陸"},
+           {type:"landing",lon:120.59,lat:22.37,label:"10.11 枋寮登陸"},
+           {type:"battle",lon:120.31,lat:23.115,label:"10.20 曾文溪之役・徐驤陣亡"},
+           {type:"fall",lon:120.28,lat:22.62,label:"10.15 打狗陷落"},
+           {type:"retreat",lon:120.08,lat:23.03,label:"10.19 劉永福內渡"}],
+  battles:[{lon:120.31,lat:23.11,k:2,r:5},{lon:120.28,lat:22.62,k:1.1,r:3.5}], naval:[[120.28,22.62]],
+  wx:{heat:true,disease:true},
+  power:{jt:"日軍三路合圍",jv:80,jtx:"連同軍伕約5萬",tt:"黑旗軍・義軍殘部",tv:20,ttx:"約萬人,械彈俱盡",
+    note:"海運機動使日軍能同時自布袋、枋寮開闢南方戰線,合圍之勢已成。"},
+  cmds:{j:["北白川宮能久親王","乃木希典","伏見宮貞愛親王","樺山資紀"],t:["劉永福","徐驤(陣亡)","王得標"]},
+  evts:["10月10日 混成第四旅團布袋登陸","10月11日 第二師團枋寮登陸","10月15日 打狗陷落","10月19日 劉永福內渡","10月20日 曾文溪之役,徐驤陣亡"] },
+
+{ short:"臺南開城", dshort:"10.21", date:"1895年10月21日", title:"臺南開城", sub:"巴克禮引路・主要戰事落幕",
+  desc:"主帥既去,城內軍心瓦解、餉盡兵散。士紳透過英國長老教會牧師巴克禮夜出城引導,10月21日日軍自小南門入城,避免了大規模巷戰。10月28日,北白川宮能久親王病歿於臺南(官方記載死於瘧疾)。11月18日樺山資紀報告「全島平定」──但此後數年,各地武裝抗日此起彼落,並未真正止息。",
+  cam:{lon:120.20,lat:23.00,dist:78,el:0.62,az:0.3}, cam2:{lon:120.20,lat:23.00,dist:62,el:0.58,az:-0.2}, dur:15,
+  armies:[
+    {side:"jp",lon:120.27,lat:23.09,n:160,flag:"rising",label:"近衛師團",rot:205,move:[-0.035,-0.045]},
+    {side:"jp",lon:120.135,lat:23.10,n:140,flag:"rising",label:"混成第四旅團",cmdr:"伏見宮貞愛親王",rot:160,move:[0.03,-0.05]},
+    {side:"jp",lon:120.24,lat:22.875,n:160,flag:"rising",label:"第二師團",cmdr:"乃木希典",rot:345,move:[-0.02,0.06]}],
+  ships:[],
+  arrows:[{pts:[[120.28,23.11],[120.225,23.03]],color:"red"},
+          {pts:[[120.13,23.11],[120.175,23.03]],color:"red"},
+          {pts:[[120.245,22.87],[120.215,22.96]],color:"red"}],
+  markers:[{type:"fall",lon:120.20,lat:23.00,label:"10.21 開城"},
+           {type:"mem",lon:120.205,lat:23.045,label:"巴克禮引導和平入城"}],
+  battles:[{lon:120.20,lat:23.00,k:0.3,r:3}], naval:null,
+  wx:{disease:true},
+  power:{jt:"日軍",jv:88,jtx:"三路兵臨城下",tt:"臺南守軍",tv:12,ttx:"指揮解體,無力再戰",
+    note:"和平開城避免屠城巷戰;主要會戰至此結束。"},
+  cmds:{j:["樺山資紀","乃木希典","伏見宮貞愛親王"],t:["(守軍解體)"]},
+  evts:["10月21日 日軍自小南門進入臺南城","10月28日 北白川宮能久親王病歿於臺南","11月18日 樺山資紀宣告「全島平定」"] },
+
+{ short:"尾聲", dshort:"1895末", date:"1895年12月", title:"尾聲・記憶", sub:"半年戰火的代價",
+  desc:"乙未之役歷時約半年:日軍動員正規軍約3.7萬、軍伕2.6萬,戰死約5百餘人,病歿卻逾4,600人;臺灣一方,兵勇義軍傷亡以萬計,連同受波及的平民,死難估計逾一萬四千人。沒有外援、武器懸殊,士紳、農民、閩客聚落仍以血肉守衛家園。這不是勝利的故事,而是一座島嶼在時代劇變中的犧牲與尊嚴。",
+  cam:{lon:120.9,lat:23.6,dist:355,el:1.0,az:-0.3}, cam2:{lon:120.9,lat:23.6,dist:330,el:0.95,az:0.6}, dur:60,
+  armies:[], ships:[], arrows:[],
+  markers:[{type:"mem",lon:121.83,lat:25.02},{type:"mem",lon:121.74,lat:25.13},{type:"mem",lon:121.51,lat:25.04},
+           {type:"mem",lon:121.37,lat:24.93},{type:"mem",lon:120.97,lat:24.80,label:"新竹・桃竹苗義軍"},
+           {type:"mem",lon:120.585,lat:24.045,label:"八卦山"},{type:"mem",lon:120.54,lat:23.71},
+           {type:"mem",lon:120.45,lat:23.48},{type:"mem",lon:120.31,lat:23.11,label:"曾文溪"},
+           {type:"mem",lon:120.28,lat:22.62},{type:"mem",lon:120.20,lat:23.00,label:"臺南府城"}],
+  battles:[], naval:null,
+  wx:{},
+  power:{jt:"日軍 戰死約515人・病歿約4,642人",jv:37,jtx:"病歿遠多於戰死",tt:"臺方 軍民死難估逾14,000人",tv:100,ttx:"含平民,實數難以完全統計",
+    note:"傷亡數字取常見估計;各研究統計不一,平民死難尤難盡數。"},
+  cmds:{j:["北白川宮能久親王(病歿)"],t:["吳湯興","姜紹祖","徐驤","吳彭年","楊泗洪 ─ 殉難義軍將領"]},
+  evts:["11月18日 「全島平定」宣告","1896年起 各地抗日武裝再起,持續多年","這段歷史,是家園保衛的集體記憶"] },
+];
+
+/* ══════════════ 階段切換 ══════════════ */
+let phaseIdx = -1, phaseT = 0, playing = false, started = false;
+const cachedTex = new Set();
+function markCached() {
+  for (const k in flagTexCache) cachedTex.add(flagTexCache[k]);
+  for (const k in TEX) cachedTex.add(TEX[k]);
+}
+function clearDyn() {
+  markCached();
+  while (dyn.children.length) {
+    const o = dyn.children.pop();
+    o.traverse(n => {
+      if (n.geometry && n.geometry !== soldierGeo) n.geometry.dispose();
+      if (n.material) {
+        const mats = Array.isArray(n.material) ? n.material : [n.material];
+        for (const m of mats) {
+          let shared = false;
+          for (const k in sideMat) if (sideMat[k] === m) shared = true;
+          if (shared) continue;
+          if (m.map && !cachedTex.has(m.map)) m.map.dispose();
+          m.dispose();
+        }
+      }
+    });
+  }
+  flags.length = armies.length = arrowsA.length = markersA.length = 0;
+  ships.length = shells.length = battleFx.length = fxSprites.length = 0;
+  navalCfg = null;
+}
+function setPhase(i, user) {
+  phaseIdx = Math.max(0, Math.min(PHASES.length - 1, i));
+  const ph = PHASES[phaseIdx];
+  phaseT = 0; userCam = false;
+  clearDyn();
+  for (const a of (ph.armies || [])) makeArmy(a);
+  for (const s of (ph.ships || [])) makeShip(s);
+  for (const ar of (ph.arrows || [])) makeArrow(ar);
+  for (const m of (ph.markers || [])) makeMarker(m);
+  for (const b of (ph.battles || [])) battleFx.push({ pos: groundV(b.lon, b.lat, 1), k: b.k, r: b.r });
+  navalCfg = ph.naval || null; navalT = 0.5;
+  // 天候
+  rainPts.visible = !!(ph.wx && ph.wx.rain);
+  for (const f of fogSprites) f.visible = !!(ph.wx && ph.wx.fog);
+  document.getElementById("heatfx").style.opacity = (ph.wx && ph.wx.heat) ? 1 : 0;
+  scene.fog.density = (ph.wx && ph.wx.rain) ? 0.0023 : 0.0015;
+  // 運鏡
+  camTweenTo(ph.cam);
+  // HUD
+  document.getElementById("dateVal").textContent = ph.date;
+  renderPanel(ph);
+  renderTicker(ph);
+  updateNodes();
+  const end = document.getElementById("ending");
+  end.style.opacity = 0; endShown = false;
+}
+let endShown = false;
+
+/* ══════════════ 運鏡系統 ══════════════ */
+let cur = { target: new THREE.Vector3(), dist: 340, el: 1.05, az: 0 };
+let tw = { on: false, t: 0, from: null, to: null };
+let userCam = false;
+function camState(c) { return { target: GV(c.lon, c.lat, 2), dist: c.dist, el: c.el, az: c.az }; }
+function camTweenTo(c) { tw = { on: true, t: 0, from: { target: cur.target.clone(), dist: cur.dist, el: cur.el, az: cur.az }, to: camState(c) }; }
+function applyCam() {
+  const e = Math.max(0.12, Math.min(1.5, cur.el));
+  camera.position.set(
+    cur.target.x + cur.dist * Math.cos(e) * Math.sin(cur.az),
+    cur.target.y + cur.dist * Math.sin(e),
+    cur.target.z + cur.dist * Math.cos(e) * Math.cos(cur.az));
+  camera.lookAt(cur.target);
+}
+function updateCamera(dt) {
+  const ph = PHASES[phaseIdx];
+  if (tw.on) {
+    tw.t += dt / 3;
+    const k = easeIO(Math.min(1, tw.t));
+    cur.target.lerpVectors(tw.from.target, tw.to.target, k);
+    cur.dist = lerp(tw.from.dist, tw.to.dist, k);
+    cur.el = lerp(tw.from.el, tw.to.el, k);
+    cur.az = lerp(tw.from.az, tw.to.az, k);
+    if (tw.t >= 1) tw.on = false;
+  } else if (!userCam && ph && ph.cam2) {
+    const p = easeIO(Math.min(1, phaseT / ph.dur));
+    const A = camState(ph.cam), B = camState(ph.cam2);
+    cur.target.lerpVectors(A.target, B.target, p);
+    cur.dist = lerp(A.dist, B.dist, p);
+    cur.el = lerp(A.el, B.el, p);
+    cur.az = lerp(A.az, B.az, p);
+  }
+  applyCam();
+  document.getElementById("needle").style.transform = "rotate(" + (cur.az * 180 / Math.PI) + "deg)";
+}
+/* 自訂軌道控制(取代 OrbitControls) */
+function initControls() {
+  const cv = renderer.domElement, ptrs = new Map();
+  let pinchD = 0;
+  cv.addEventListener("pointerdown", e => { ptrs.set(e.pointerId, [e.clientX, e.clientY]); cv.setPointerCapture(e.pointerId); });
+  cv.addEventListener("pointermove", e => {
+    if (!ptrs.has(e.pointerId)) return;
+    const prev = ptrs.get(e.pointerId);
+    ptrs.set(e.pointerId, [e.clientX, e.clientY]);
+    if (ptrs.size === 1) {
+      userCam = true; tw.on = false;
+      cur.az -= (e.clientX - prev[0]) * 0.005;
+      cur.el = Math.max(0.12, Math.min(1.5, cur.el + (e.clientY - prev[1]) * 0.004));
+    } else if (ptrs.size === 2) {
+      const a = [...ptrs.values()];
+      const d = Math.hypot(a[0][0] - a[1][0], a[0][1] - a[1][1]);
+      if (pinchD) { userCam = true; tw.on = false; cur.dist = Math.max(35, Math.min(600, cur.dist * pinchD / d)); }
+      pinchD = d;
+    }
+  });
+  const up = e => { ptrs.delete(e.pointerId); pinchD = 0; };
+  cv.addEventListener("pointerup", up); cv.addEventListener("pointercancel", up);
+  cv.addEventListener("wheel", e => {
+    e.preventDefault(); userCam = true; tw.on = false;
+    cur.dist = Math.max(35, Math.min(600, cur.dist * (1 + e.deltaY * 0.0011)));
+  }, { passive: false });
+}
+
+/* ══════════════ HUD ══════════════ */
+function renderPanel(ph) {
+  const wxMap = [["rain","梅雨連綿"],["fog","山區霧氣"],["heat","酷暑"],["disease","瘧疾疫病"],["supply","補給困難"]];
+  const wxB = wxMap.filter(w => ph.wx && ph.wx[w[0]])
+    .map(w => `<span class="wxb ${w[0]==='disease'||w[0]==='supply'?'bad':''}">${w[1]}</span>`).join("");
+  const cj = (ph.cmds.j || []).map(c => `<span class="cmd j">${c}</span>`).join("");
+  const ct = (ph.cmds.t || []).map(c => `<span class="cmd t">${c}</span>`).join("");
+  document.getElementById("panel").innerHTML = `
+    <div class="ph"><span class="stg">第 ${phaseIdx + 1} / ${PHASES.length} 階段</span><span class="pd">${ph.date}</span></div>
+    <h2>${ph.title}</h2><div class="psub">${ph.sub}</div>
+    <div class="desc">${ph.desc}</div>
+    <h4>主要指揮</h4><div class="cmds">${cj}${ct}</div>
+    <h4>戰力對比</h4><div class="pw">
+      <div class="pwrow"><div class="pwlab"><span style="color:#ffb3a8">${ph.power.jt}</span><span>${ph.power.jtx}</span></div>
+        <div class="pbar"><div class="pfill j" style="width:${ph.power.jv}%"></div></div></div>
+      <div class="pwrow"><div class="pwlab"><span style="color:#b9d0ff">${ph.power.tt}</span><span>${ph.power.ttx}</span></div>
+        <div class="pbar"><div class="pfill t" style="width:${ph.power.tv}%"></div></div></div>
+      <div class="pwnote">${ph.power.note}</div></div>
+    <h4>重大事件</h4><ul class="evts">${ph.evts.map(e => `<li>${e}</li>`).join("")}</ul>
+    ${wxB ? `<h4>戰場環境</h4><div class="wx">${wxB}</div>` : ""}`;
+}
+function renderTicker(ph) {
+  const el = document.getElementById("tickerInner");
+  el.textContent = "【" + ph.title + "】 " + ph.evts.join("　◆　") + "　";
+  el.style.animation = "none"; void el.offsetWidth;
+  el.style.animation = "";
+}
+let nodeEls = [];
+function buildNodes() {
+  const wrap = document.getElementById("tnodes");
+  wrap.innerHTML = "";
+  nodeEls = PHASES.map((ph, i) => {
+    const d = document.createElement("div");
+    d.className = "tn";
+    d.innerHTML = `<div class="td"></div><div class="tt">${ph.short}</div><div class="tdate">${ph.dshort}</div><div class="prog"></div>`;
+    d.onclick = () => { setPhase(i, true); };
+    wrap.appendChild(d);
+    return d;
+  });
+}
+function updateNodes() {
+  nodeEls.forEach((d, i) => {
+    d.classList.toggle("act", i === phaseIdx);
+    d.classList.toggle("done", i < phaseIdx);
+    d.querySelector(".prog").style.width = "0%";
+  });
+}
+function initHUD() {
+  buildNodes();
+  const bp = document.getElementById("btnPlay");
+  bp.onclick = () => {
+    playing = !playing;
+    bp.textContent = playing ? "⏸ 暫停" : "▶ 播放";
+    document.getElementById("autoLab").textContent = playing ? "自動推進中" : "已暫停";
+  };
+  document.getElementById("btnPrev").onclick = () => setPhase(phaseIdx - 1, true);
+  document.getElementById("btnNext").onclick = () => setPhase(phaseIdx + 1, true);
+  document.getElementById("panelToggle").onclick = () => document.getElementById("panel").classList.toggle("open");
+  setTimeout(() => { document.getElementById("hint").style.opacity = 0; }, 12000);
+}
+
+/* ══════════════ 片頭影片 ══════════════ */
+const VIDEO_ID = "yA9RxoPH74k";
+let ytPlayer = null, videoDone = false, ytReadyFired = false;
+function buildVideoOverlay() {
+  const w = document.createElement("div");
+  w.id = "videoWrap";
+  w.style.cssText = "position:fixed;inset:0;z-index:38;background:#000;display:none;align-items:center;justify-content:center;opacity:1;transition:opacity 1s";
+  w.innerHTML = `
+    <div id="ytHold" style="position:relative;width:min(100vw,177.78vh);height:min(100vh,56.25vw)">
+      <div id="ytPlayer" style="width:100%;height:100%"></div>
+    </div>
+    <div style="position:fixed;bottom:4%;right:4%;display:flex;gap:10px;z-index:39">
+      <button id="unmuteBtn" style="display:none;font-family:inherit;font-size:14px;letter-spacing:.15em;padding:10px 18px;cursor:pointer;color:#08151c;background:linear-gradient(90deg,#c9ac74,#f2e2b0);border:none;font-weight:700">🔊 開啟聲音</button>
+      <button id="skipBtn" style="font-family:inherit;font-size:14px;letter-spacing:.15em;padding:10px 18px;cursor:pointer;color:#f2e2b0;background:rgba(10,18,24,.8);border:1px solid #9a8459">跳過片頭 ▶▶</button>
+    </div>`;
+  document.body.appendChild(w);
+  document.getElementById("skipBtn").onclick = endVideo;
+  document.getElementById("unmuteBtn").onclick = () => {
+    if (ytPlayer && ytPlayer.unMute) { ytPlayer.unMute(); ytPlayer.setVolume(85); }
+    document.getElementById("unmuteBtn").style.display = "none";
+  };
+}
+function showVideo() {
+  document.getElementById("videoWrap").style.display = "flex";
+  if (window.YT && window.YT.Player) { createPlayer(); return; }
+  window.onYouTubeIframeAPIReady = createPlayer;
+  const s = document.createElement("script");
+  s.src = "https://www.youtube.com/iframe_api";
+  s.onerror = fallbackIframe;
+  document.head.appendChild(s);
+  setTimeout(() => { if (!ytReadyFired && !videoDone) fallbackIframe(); }, 6000);
+}
+function createPlayer() {
+  if (ytReadyFired || videoDone) return;
+  ytReadyFired = true;
+  try {
+    ytPlayer = new YT.Player("ytPlayer", {
+      videoId: VIDEO_ID,
+      playerVars: { autoplay: 1, playsinline: 1, rel: 0, modestbranding: 1, controls: 1 },
+      events: {
+        onReady: e => {
+          e.target.setVolume(85);
+          e.target.playVideo();
+          setTimeout(() => {
+            try {
+              if (ytPlayer.getPlayerState() !== 1) {           // 自動播放遭阻擋 → 靜音重播
+                ytPlayer.mute(); ytPlayer.playVideo();
+                document.getElementById("unmuteBtn").style.display = "block";
+              } else if (ytPlayer.isMuted()) {
+                document.getElementById("unmuteBtn").style.display = "block";
+              }
+            } catch (err) {}
+          }, 900);
+        },
+        onStateChange: e => { if (e.data === YT.PlayerState.ENDED) endVideo(); },
+        onError: () => endVideo()
+      }
+    });
+  } catch (err) { fallbackIframe(); }
+}
+function fallbackIframe() {
+  if (videoDone || (ytPlayer && ytPlayer.getPlayerState)) return;
+  ytReadyFired = true;
+  document.getElementById("ytHold").innerHTML =
+    `<iframe style="width:100%;height:100%;border:0" allow="autoplay; encrypted-media" allowfullscreen
+      src="https://www.youtube.com/embed/${VIDEO_ID}?autoplay=1&mute=1&playsinline=1&rel=0"></iframe>`;
+  document.getElementById("skipBtn").textContent = "進入節目 ▶";
+}
+function endVideo() {
+  if (videoDone) return;
+  videoDone = true;
+  const w = document.getElementById("videoWrap");
+  w.style.opacity = 0;
+  try { if (ytPlayer && ytPlayer.stopVideo) ytPlayer.stopVideo(); } catch (err) {}
+  setTimeout(() => {
+    w.style.display = "none";
+    try { if (ytPlayer && ytPlayer.destroy) ytPlayer.destroy(); } catch (err) {}
+    startShow();
+  }, 950);
+}
+function startShow() {
+  started = true; playing = true;
+  document.getElementById("btnPlay").textContent = "⏸ 暫停";
+  document.getElementById("autoLab").textContent = "自動推進中";
+  setPhase(0);
+}
+
+/* ══════════════ 主迴圈 ══════════════ */
+function animate() {
+  requestAnimationFrame(animate);
+  const dt = Math.min(clock.getDelta(), 0.05);
+  const t = clock.elapsedTime;
+  updateCamera(dt);
+  // 旗幟飄動
+  for (let f = 0; f < flags.length; f++) {
+    const pos = flags[f].geometry.attributes.position;
+    for (let i = 0; i < pos.count; i++) {
+      const x = pos.getX(i);
+      pos.setZ(i, 0.38 * Math.sin(x * 1.25 + t * 4.5 + f) * ((x + 3.5) / 7));
+    }
+    pos.needsUpdate = true;
+  }
+  // 部隊推進與呼吸
+  for (const g of armies) {
+    const u = g.userData;
+    if (u.move) {
+      const k = easeIO(Math.min(1, phaseT / 13));
+      g.position.copy(u.base).addScaledVector(u.move, k);
+    }
+    g.position.y = u.base.y + 0.12 * Math.sin(t * 2 + u.base.x);
+  }
+  // 軍艦起伏
+  for (const s of ships) {
+    s.position.y = 0.9 + 0.2 * Math.sin(t * 1.2 + s.userData.ph);
+    s.rotation.z = 0.04 * Math.sin(t * 0.9 + s.userData.ph);
+  }
+  // 標記脈動
+  for (const m of markersA) {
+    const p = Math.sin(t * 3 + m.ph);
+    if (m.type === "fall") {
+      m.obj.scale.setScalar(1 + 0.3 * p);
+      m.obj.material.opacity = 0.5 + 0.4 * Math.abs(p);
+    } else if (m.type === "mem") {
+      m.obj.scale.set(5 + 1.2 * Math.sin(t * 1.4 + m.ph), 5 + 1.2 * Math.sin(t * 1.4 + m.ph), 1);
+      m.obj.material.opacity = 0.55 + 0.3 * Math.sin(t * 1.4 + m.ph);
+    } else {
+      const s = 5.5 + 2 * p;
+      m.obj.scale.set(s, s, 1);
+      m.obj.material.opacity = 0.55 + 0.4 * p;
+    }
+  }
+  // 箭頭流動
+  for (const a of arrowsA) a.tex.offset.x -= a.sp * dt * 0.05;
+  // 特效 / 天候
+  updateFx(dt); updateRain(dt);
+  for (const f of fogSprites) {
+    if (!f.visible) continue;
+    f.position.x += Math.sin(t * 0.25 + f.userData.ph) * dt * 1.4;
+    f.material.opacity = 0.34 + 0.18 * Math.sin(t * 0.5 + f.userData.ph);
+  }
+  // 階段推進
+  if (started && phaseIdx >= 0) {
+    const ph = PHASES[phaseIdx];
+    if (playing) phaseT += dt;
+    const node = nodeEls[phaseIdx];
+    if (node) node.querySelector(".prog").style.width = Math.min(100, phaseT / ph.dur * 100) + "%";
+    if (playing && phaseT >= ph.dur && phaseIdx < PHASES.length - 1) setPhase(phaseIdx + 1);
+    if (phaseIdx === PHASES.length - 1 && phaseT > 4 && !endShown) {
+      endShown = true;
+      document.getElementById("ending").style.opacity = 1;
+    }
+  }
+  renderer.render(scene, camera);
+}
+
+/* ══════════════ 啟動 ══════════════ */
+try {
+  initScene();
+  initControls();
+  initHUD();
+  buildVideoOverlay();
+  cur = Object.assign({}, camState(PHASES[0].cam));
+  cur.target = camState(PHASES[0].cam).target;
+  setPhase(0);
+  playing = false;
+  document.getElementById("btnPlay").textContent = "▶ 播放";
+  document.getElementById("autoLab").textContent = "等待開始";
+  document.getElementById("startBtn").onclick = () => {
+    const intro = document.getElementById("intro");
+    intro.style.opacity = 0;
+    setTimeout(() => { intro.style.display = "none"; }, 1400);
+    showVideo();
+  };
+  animate();
+} catch (e) {
+  const el = document.getElementById("err");
+  el.style.display = "block";
+  el.textContent = "初始化錯誤:" + (e && e.message ? e.message : e);
+}
+</script>
+</body>
+</html>
